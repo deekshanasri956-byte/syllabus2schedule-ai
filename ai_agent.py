@@ -1,3 +1,4 @@
+
 import streamlit as st
 import os
 import json
@@ -9,6 +10,7 @@ load_dotenv()
 
 def analyze_syllabus(syllabus_text):
     api_key = os.getenv("GEMINI_API_KEY")
+
     if not api_key:
         try:
             api_key = st.secrets["GEMINI_API_KEY"]
@@ -18,7 +20,7 @@ def analyze_syllabus(syllabus_text):
     if not api_key:
         raise ValueError(
             "Gemini API key not found. "
-            "Please configure GEMINI_API_KEY in your .env file."
+            "Please configure GEMINI_API_KEY in Streamlit Secrets."
         )
 
     if not syllabus_text or not syllabus_text.strip():
@@ -108,4 +110,3 @@ SYLLABUS:
         raise RuntimeError(
             f"Gemini syllabus analysis failed: {error}"
         )
-
