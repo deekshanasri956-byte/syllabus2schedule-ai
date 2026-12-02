@@ -1,4 +1,4 @@
-
+import streamlit as st
 import os
 import json
 from dotenv import load_dotenv
@@ -9,6 +9,11 @@ load_dotenv()
 
 def analyze_syllabus(syllabus_text):
     api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        try:
+            api_key = st.secrets["GEMINI_API_KEY"]
+        except Exception:
+            api_key = None
 
     if not api_key:
         raise ValueError(
